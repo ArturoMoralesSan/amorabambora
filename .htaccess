@@ -1,0 +1,12 @@
+# En el hosting todo el proyecto va dentro de public_html.
+# Esto manda cada visita a la carpeta public y deja fuera de alcance lo demás (.env, vendor, etc.).
+Options -Indexes
+
+<FilesMatch "^\.env|^(composer|package)(-lock)?\.(json|lock)$|\.(sql|md|ps1)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

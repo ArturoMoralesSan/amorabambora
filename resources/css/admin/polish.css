@@ -1,0 +1,367 @@
+/* =========================================================
+   AMORABAMBORA — CAPA VISUAL
+   Sobria: fondo neutro, superficies blancas con borde fino y
+   sombra suave, color sólido de marca solo donde importa.
+   Se carga al final: solo ajusta la apariencia, no el layout.
+   ========================================================= */
+
+:root {
+    --surface-bg: #fdfbf6;
+    --card-border: #ebe8ec;
+    --card-shadow: 0 1px 2px rgba(37, 19, 28, 0.04), 0 1px 3px rgba(37, 19, 28, 0.03);
+    --card-shadow-hover: 0 2px 4px rgba(37, 19, 28, 0.04), 0 8px 20px rgba(37, 19, 28, 0.06);
+    --ring-focus: 0 0 0 3px rgba(128, 81, 106, 0.12);
+    --navy: var(--ui-ink);
+}
+
+/* =========================================================
+   LIENZO: un solo tono neutro en todo el contenido
+   ========================================================= */
+
+[data-slot='sidebar-inset'],
+.print-layout-content,
+.admin-page {
+    background: var(--surface-bg) !important;
+}
+
+/* =========================================================
+   ENCABEZADO DE PÁGINA
+   ========================================================= */
+
+.admin-page-eyebrow,
+.page-header__eyebrow {
+    color: #9a929e !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+}
+
+.admin-page-title,
+.page-header__title {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+}
+
+/* =========================================================
+   SUPERFICIES
+   ========================================================= */
+
+.panel,
+.kpi,
+.pos-filters,
+.admin-table-card,
+.admin-form-card,
+.admin-show-card,
+.data-table-card,
+.stat-card,
+.dashboard-card {
+    border: 1px solid var(--card-border) !important;
+    background: #fff !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+.panel-header {
+    padding: 14px 18px !important;
+    border-bottom-color: #f1eff2 !important;
+}
+
+.panel-title {
+    font-size: 15px !important;
+}
+
+/* =========================================================
+   KPIs: limpios, con un punto de color junto a la etiqueta
+   ========================================================= */
+
+.kpi {
+    --kpi-color: var(--navy);
+    padding: 16px 18px !important;
+}
+
+.kpi.accent-blue { --kpi-color: var(--ui-accent); }
+.kpi.accent-green { --kpi-color: #18b89a; }
+.kpi.accent-purple { --kpi-color: #597081; }
+.kpi.accent-pink { --kpi-color: #e5484d; }
+.kpi.accent-red { --kpi-color: #e5484d; }
+
+.kpi-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #7b737f !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.07em !important;
+}
+
+.kpi-label::before {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--kpi-color);
+    content: '';
+}
+
+.kpi-value {
+    margin-top: 8px !important;
+    font-size: 26px !important;
+    line-height: 1.1;
+}
+
+.kpi-sub {
+    margin-top: 4px !important;
+}
+
+/* =========================================================
+   TABLAS
+   ========================================================= */
+
+.tbl th,
+.admin-table th {
+    background: #fbfbfb !important;
+    color: #8b828f !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tbl th {
+    padding: 10px 16px !important;
+    border-bottom-color: #f1eff2 !important;
+}
+
+.tbl td {
+    padding: 12px 16px !important;
+    border-bottom-color: #f3f2f4 !important;
+}
+
+.tbl tbody tr:hover,
+.admin-table tbody tr:hover {
+    background: #fbfbfb !important;
+}
+
+.tbl tfoot td {
+    background: #fbfbfb !important;
+}
+
+/* =========================================================
+   BOTONES: color sólido, sin brillos
+   ========================================================= */
+
+.admin-btn {
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.admin-btn:hover {
+    transform: none !important;
+}
+
+.admin-btn-primary {
+    border-color: var(--navy) !important;
+    background: var(--navy) !important;
+    box-shadow: 0 1px 2px rgba(37, 19, 28, 0.08) !important;
+}
+
+.admin-btn-primary:hover {
+    border-color: #3b2d43 !important;
+    background: #3b2d43 !important;
+    box-shadow: 0 1px 2px rgba(37, 19, 28, 0.08) !important;
+}
+
+.admin-btn-secondary {
+    border: 1px solid #e5e2e6 !important;
+    background: #fff !important;
+    box-shadow: 0 1px 2px rgba(37, 19, 28, 0.04);
+}
+
+.admin-btn-secondary:hover {
+    border-color: #d6d1d8 !important;
+    background: #fafafa !important;
+}
+
+.admin-btn:disabled,
+.admin-btn[disabled] {
+    opacity: 0.55;
+}
+
+/* =========================================================
+   CAMPOS
+   ========================================================= */
+
+.admin-form-input,
+.qty-input {
+    border-color: #e5e2e6;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-form-input:focus,
+.qty-input:focus {
+    border-color: #ce9fb6 !important;
+    outline: none;
+    box-shadow: var(--ring-focus) !important;
+}
+
+/* =========================================================
+   ETIQUETAS Y AVISOS
+   ========================================================= */
+
+.badge {
+    padding: 3px 8px !important;
+    font-weight: 600 !important;
+}
+
+.pager a.active {
+    border-color: var(--navy) !important;
+    background: var(--navy) !important;
+}
+
+/* =========================================================
+   SIDEBAR: blanco, tonos neutros y un activo discreto
+   ========================================================= */
+
+[data-sidebar='sidebar'] {
+    background-color: #ffffff !important;
+}
+
+/* La bandera pasa a ser una línea fina arriba, en lugar de la franja lateral */
+[data-sidebar='sidebar']::after {
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 3px !important;
+    background: linear-gradient(90deg, var(--ui-ink) 0 33.3%, #70969f 33.3% 66.6%, #eacb7d 66.6% 100%) !important;
+}
+
+[data-sidebar='group'] {
+    padding: 0 12px !important;
+}
+
+[data-sidebar='sidebar'] [data-sidebar='header'],
+[data-sidebar='sidebar'] [data-sidebar='footer'] {
+    padding-right: 12px !important;
+}
+
+/* Búsqueda */
+[data-sidebar='content'] input {
+    border-color: #ebe8ec !important;
+    background: #fafafa !important;
+}
+
+[data-sidebar='content'] input:focus {
+    border-color: #ce9fb6 !important;
+    background: #fff !important;
+    box-shadow: var(--ring-focus) !important;
+}
+
+/* Opciones principales */
+[data-sidebar='menu'] {
+    gap: 2px !important;
+}
+
+[data-sidebar='menu-button'] {
+    height: 40px !important;
+    color: #59505e !important;
+    font-weight: 500 !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+[data-sidebar='menu-button'] svg {
+    width: 18px !important;
+    height: 18px !important;
+    color: #8c8390 !important;
+    stroke-width: 1.8 !important;
+}
+
+[data-sidebar='menu-button']:hover {
+    background: #f6f5f6 !important;
+    color: var(--navy) !important;
+}
+
+[data-sidebar='menu-button']:hover svg {
+    color: var(--navy) !important;
+}
+
+[data-sidebar='menu-button'][data-active='true'],
+[data-sidebar='menu-button'][data-active='true']:hover {
+    background: var(--ui-blush) !important;
+    color: var(--navy) !important;
+    font-weight: 600 !important;
+}
+
+[data-sidebar='menu-button'][data-active='true'] svg {
+    color: var(--ui-accent) !important;
+}
+
+[data-sidebar='menu-button'] .ml-auto {
+    color: #a89fac !important;
+}
+
+/* Submenús */
+[data-sidebar='menu-sub'] {
+    margin-top: 2px !important;
+    margin-bottom: 4px !important;
+    border-left-color: #efeef0 !important;
+}
+
+[data-sidebar='menu-sub-button'] {
+    height: 34px !important;
+    color: #6d6571 !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+[data-sidebar='menu-sub-button'] svg {
+    color: #9d94a1 !important;
+}
+
+[data-sidebar='menu-sub-button']:hover {
+    background: #f6f5f6 !important;
+    color: var(--navy) !important;
+}
+
+[data-sidebar='menu-sub-button']:hover svg {
+    color: var(--navy) !important;
+}
+
+[data-sidebar='menu-sub-button'][data-active='true'] {
+    background: transparent !important;
+    color: var(--navy) !important;
+    font-weight: 600 !important;
+}
+
+/* Marca del submenú activo sobre la guía vertical */
+[data-sidebar='menu-sub-button'][data-active='true']::after {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: -12px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--ui-accent);
+    content: '';
+}
+
+[data-sidebar='menu-sub-button'][data-active='true'] svg {
+    color: var(--ui-accent) !important;
+}
+
+/* Colapsado */
+[data-sidebar='sidebar'][data-state='collapsed'] [data-sidebar='menu-button'][data-active='true'] {
+    background: var(--ui-blush) !important;
+}
+
+/* Usuario */
+[data-sidebar='footer'] {
+    border-top-color: #f1eff2 !important;
+}
+
+[data-sidebar='footer'] [data-sidebar='menu-button'] {
+    border-color: #ebe8ec !important;
+    box-shadow: var(--card-shadow);
+}
+
+[data-sidebar='footer'] [data-sidebar='menu-button']:hover {
+    border-color: #dcd9de !important;
+    background: #fafafa !important;
+}

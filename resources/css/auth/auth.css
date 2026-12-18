@@ -1,0 +1,317 @@
+/* =========================================================
+   LOGIN — identidad Perfumes Europeos
+   Azul #80516a · Navy #4e3c57 · Rojo #ce9078 · Inter
+   ========================================================= */
+
+:root {
+    --pe-blue: #80516a;
+    --pe-navy: #4e3c57;
+    --pe-navy-deep: #3b2d43;
+    --pe-red: #ce9078;
+    --pe-gray: #f7f6f8;
+    --pe-text: #57595c;
+    --pe-border: #e6e1e8;
+}
+
+.auth-page {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 32px 20px;
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(128, 81, 106, 0.13), transparent 70%),
+        #fdfbf6;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* margin:auto centra sin recortar cuando la tarjeta es más alta que la pantalla */
+.auth-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    animation: auth-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-logo {
+    width: 180px;
+    height: auto;
+    /* El ® a la derecha del PNG descentra el recuadro azul */
+    transform: translateX(3.5%);
+}
+
+.auth-foot {
+    margin: 0;
+    color: #786f7c;
+    font-size: 0.78rem;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.auth-card {
+    gap: 0 !important;
+    width: 100%;
+    padding: 0 !important;
+    overflow: hidden;
+    border: 1px solid #eae7eb !important;
+    border-radius: 20px !important;
+    background: #fff !important;
+    box-shadow:
+        0 1px 2px rgba(78, 60, 87, 0.05),
+        0 24px 56px -16px rgba(78, 60, 87, 0.24) !important;
+}
+
+.auth-card-art {
+    position: relative;
+    aspect-ratio: 1080 / 429;
+    overflow: hidden;
+    background: #793f5c;
+}
+
+.auth-card-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+}
+
+.auth-card-header {
+    gap: 6px !important;
+    padding: 28px 36px 0 !important;
+    text-align: center;
+}
+
+.auth-card-title {
+    color: var(--pe-navy) !important;
+    font-size: 1.55rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25;
+}
+
+.auth-card-description {
+    color: var(--pe-text) !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5;
+}
+
+.auth-card-content {
+    padding: 24px 36px 28px !important;
+}
+
+.auth-card form {
+    gap: 18px !important;
+}
+
+.auth-card label {
+    color: var(--pe-navy) !important;
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+}
+
+.auth-card input:not([type="checkbox"]):not([type="radio"]) {
+    height: 50px !important;
+    padding: 0 14px !important;
+    border: 1px solid var(--pe-border) !important;
+    border-radius: 10px !important;
+    background: var(--pe-gray) !important;
+    color: var(--pe-navy) !important;
+    font-size: 0.95rem !important;
+    box-shadow: none !important;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.auth-card input:not([type="checkbox"]):not([type="radio"]):focus {
+    border-color: var(--pe-blue) !important;
+    background: #fff !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(128, 81, 106, 0.15) !important;
+}
+
+.auth-field {
+    position: relative;
+}
+
+.auth-field-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    z-index: 1;
+    color: #aea4b3;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: color 0.2s;
+}
+
+.auth-field:focus-within .auth-field-icon {
+    color: var(--pe-blue);
+}
+
+.auth-card .auth-field input:not([type="checkbox"]) {
+    padding-left: 44px !important;
+}
+
+.auth-card .auth-field button[type="button"] {
+    padding-right: 15px;
+}
+
+.auth-card .auth-remember {
+    color: var(--pe-text) !important;
+    font-size: 0.86rem !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+.auth-card .auth-remember [role="checkbox"] {
+    border-color: #a89fac;
+}
+
+.auth-card input[type="checkbox"] {
+    accent-color: var(--pe-blue);
+}
+
+.auth-card button[type="button"] {
+    color: var(--pe-text) !important;
+}
+
+.auth-card button[type="button"]:hover {
+    color: var(--pe-blue) !important;
+}
+
+.auth-card a {
+    color: var(--pe-blue) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.auth-card a:hover {
+    color: var(--pe-navy) !important;
+}
+
+.auth-card [data-slot="form-message"],
+.auth-card .text-destructive {
+    color: var(--pe-red) !important;
+    font-size: 0.8rem !important;
+}
+
+.auth-card .text-green-600 {
+    color: #0f8a5f !important;
+}
+
+.auth-card button[type="submit"] {
+    width: 100%;
+    min-height: 52px;
+    gap: 10px;
+    border: none !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, var(--pe-navy) 0%, var(--pe-navy-deep) 100%) !important;
+    color: #fff !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 10px 24px -8px rgba(78, 60, 87, 0.55) !important;
+    transition: background 0.3s, box-shadow 0.3s, transform 0.15s;
+    cursor: pointer;
+}
+
+.auth-card button[type="submit"]:hover {
+    background: linear-gradient(135deg, #80516a 0%, var(--pe-navy) 100%) !important;
+    box-shadow: 0 12px 28px -8px rgba(78, 60, 87, 0.7) !important;
+}
+
+.auth-card button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+.auth-submit-arrow {
+    transition: transform 0.2s;
+}
+
+.auth-card button[type="submit"]:hover .auth-submit-arrow {
+    transform: translateX(4px);
+}
+
+.auth-help {
+    padding-top: 18px;
+    border-top: 1px solid var(--pe-border);
+    font-size: 0.82rem !important;
+}
+
+@keyframes auth-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-inner {
+        animation: none;
+    }
+}
+
+.auth-card button[type="submit"]:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.auth-logout-link,
+.auth-switch-button {
+    color: var(--pe-blue) !important;
+    font-weight: 600;
+}
+
+.auth-logout-link:hover,
+.auth-switch-button:hover {
+    color: var(--pe-navy) !important;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 24px 16px;
+    }
+
+    .auth-card-header {
+        padding: 24px 22px 0 !important;
+    }
+
+    .auth-card-content {
+        padding: 22px 22px 24px !important;
+    }
+}
+
+/* Laptops con poca altura: se recorta la ilustración para que el botón quede a la vista */
+@media (max-height: 800px) {
+    .auth-page {
+        padding-block: 20px;
+    }
+
+    .auth-inner {
+        gap: 16px;
+    }
+
+    .auth-logo {
+        width: 150px;
+    }
+
+    .auth-card-art {
+        aspect-ratio: auto;
+        height: 112px;
+    }
+
+    .auth-card-header {
+        padding-top: 20px !important;
+    }
+
+    .auth-card-content {
+        padding-block: 18px 20px !important;
+    }
+}
